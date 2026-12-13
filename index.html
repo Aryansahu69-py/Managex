@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManageX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <h1>ManageX</h1>
+        <div class="links">
+            <p>Home</p>
+            <p>About us</p>
+            <p>Contact</p>
+        </div>
+        <button class="button">
+            <span class="shadow"></span>
+            <span class="edge"></span>
+            <div class="front">
+                <span>Create User</span>
+            </div>
+        </button>
+
+    </nav>
+
+    <div class="user-container">
+        <div class="user-card">
+            <div class="img">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwI1o6QrFm8pzWkyiNBRoRUHEImQjIfZ7zr0G-KVl6oA&s"
+                    alt="user image">
+            </div>
+            <div class="text">
+                <p id="name">Name of User</p>
+                <p id="mail">Email</p>
+            </div>
+            <div class="btns">
+                <button class="user-button" role="button">Update</button>
+                <button class="user-button" role="button">Delete</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <div class="heading">Enter the User's Details </div>
+        <form class="form">
+            <div class="input-field">
+                <input required="" autocomplete="off" type="text" name="text" id="username" />
+                <label for="username">Full Name</label>
+            </div>
+            <div class="input-field">
+                <input required="" autocomplete="off" type="email" name="email" id="email" />
+                <label for="email">Email</label>
+            </div>
+            <div class="input-field">
+                <input required="" autocomplete="off" type="text" name="text" id="password" />
+                <label for="username">Image Url</label>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn">Submit</button>
+
+            </div>
+        </form>
+        <button id="close"> X</button>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
