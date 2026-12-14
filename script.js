@@ -5,8 +5,9 @@ let form = document.querySelector("form");
 let submitbtn = document.querySelector("#btn");
 let userContainer = document.querySelector(".user-container")
 let isUpdate = false;
-let indexofUpdate ;
-let userArr = [];
+let indexofUpdate;
+let userArr = JSON.parse(localStorage.getItem("userArr")) || [];
+
 let renderUi = () => {
     userContainer.innerHTML = "";
     userArr.forEach((val, index) => {
@@ -28,7 +29,7 @@ let renderUi = () => {
 };
 
 form.addEventListener("submit", (e) => {
-   
+
     e.preventDefault();
     let name = form[0].value;
     let email = form[1].value;
@@ -38,13 +39,15 @@ form.addEventListener("submit", (e) => {
         email,
         imgUrl
     };
-    if(isUpdate){
+    if (isUpdate) {
         userArr[indexofUpdate] = userObj;
         isUpdate = false;
-        indexofUpdate = null ;
-    }else{
+        indexofUpdate = null;
+    } else {
         userArr.push(userObj);
     };
+
+    localStorage.setItem("userArr",JSON.stringify(userArr));
     renderUi();
 
     form.reset();
@@ -53,29 +56,32 @@ form.addEventListener("submit", (e) => {
 
 let delUser = (index) => {
     userArr.splice(index, 1);
+    localStorage.setItem("userArr",JSON.stringify(userArr));
     renderUi();
 };
-let updateUser = (index) =>{
-    indexofUpdate = index ;
-    isUpdate= true ;
+let updateUser = (index) => {
+    indexofUpdate = index;
+    isUpdate = true;
     let userforUpdate = userArr[index];
-    
+
     form[0].value = userforUpdate.name;
     form[1].value = userforUpdate.email;
-    form[2].value= userforUpdate.imgUrl;
+    form[2].value = userforUpdate.imgUrl;
     disForm.style.display = "flex"
-   
-    
-    
-    
+
+
+
+
 };
 
 
 createBtn.addEventListener("click", () => {
     form.reset();
     disForm.style.display = "flex";
-    
+
 });
 cancelbtn.addEventListener("click", () => {
     disForm.style.display = "none";
 });
+renderUi();
+
